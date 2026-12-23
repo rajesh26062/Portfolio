@@ -6,9 +6,9 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 
 export const metadata: Metadata = {
-  title: "Rajesh Choudhary | Software Engineer & Quality Specialist | Digital HQ",
-  description: "Digital headquarters of Rajesh Choudhary. Software Engineer, QA Architect, Teacher, Content Creator, and Entrepreneur. Bridging design, code, and quality.",
-  keywords: ["Rajesh Choudhary", "Software Engineer", "QA Engineer", "Software Testing", "Playwright", "Postman", "Content Creator", "React", "Next.js"],
+  title: "Rajesh Choudhary | Software Engineer & Creator",
+  description: "Digital headquarters of Rajesh Choudhary — Software Engineer, QA Specialist, and Creator of Rajesh Talks.",
+  keywords: ["Rajesh Choudhary", "Software Engineer", "QA Engineer", "Rajesh Talks", "Portfolio", "Next.js", "React", "TypeScript"],
 };
 
 export default function RootLayout({
@@ -18,13 +18,15 @@ export default function RootLayout({
 }>) {
   return (
     <html lang="en" className="h-full scroll-smooth">
-      <body className="bg-zinc-950 text-zinc-100 flex flex-col min-h-screen antialiased selection:bg-indigo-500/20 selection:text-white">
+      <body className="bg-zinc-950 text-zinc-100 min-h-full flex flex-col font-sans antialiased selection:bg-amber-500 selection:text-zinc-950">
         <Navbar />
-        {/* Main wrapper with top padding to account for fixed navbar */}
-        <main className="flex-grow pt-24 sm:pt-28 flex flex-col">
+        {/* Main wrapper with top padding to offset fixed Navbar (h-16) */}
+        <main className="flex-grow pt-16">
           {children}
         </main>
         <Footer />
+        <script dangerouslySetInnerHTML={{__html:"window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};"}} />
+        <script defer src="/_vercel/insights/script.js" />
       </body>
     </html>
   );
