@@ -3,13 +3,15 @@ import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
 import "./globals.css";
 
+const isVercelProduction = process.env.VERCEL_ENV === "production";
+
 export const metadata: Metadata = {
   title: {
     default: "Rajesh | QA Engineering Portfolio",
     template: "%s | Rajesh",
   },
   description: "QA engineering portfolio with documented automation, API testing and project evidence.",
-  robots: { index: false, follow: false },
+  robots: { index: isVercelProduction, follow: isVercelProduction },
 };
 
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
