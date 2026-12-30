@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1420 790" fill="none">
+<defs>
+  <pattern id="dust" width="343" height="305" patternUnits="userSpaceOnUse">
+    <path stroke="#b7b1fc" stroke-width="2.6" stroke-linecap="round" opacity=".55" d="M16 139h.1M308 242h.1M151 44h.1M179 202h.1"/>
+    <path stroke="#9f9ecf" stroke-width="1.7" stroke-linecap="round" opacity=".6" d="M28 23h.1M252 203h.1M95 266h.1M39 285h.1M145 193h.1M292 158h.1M81 42h.1M180 98h.1M254 69h.1M314 37h.1"/>
+  </pattern>
+  <linearGradient id="fade"><stop stop-color="white" stop-opacity="0"/><stop offset=".48" stop-color="white"/></linearGradient>
+  <mask id="night"><rect width="1420" height="790" fill="url(#fade)"/></mask>
+  <path id="star" d="M0 -10Q1 -1 9 0Q1 1 0 10Q-1 1 -9 0Q-1 -1 0 -10Z"/>
+</defs>
+<g mask="url(#night)">
+  <rect width="1420" height="790" fill="url(#dust)"/>
+  <g stroke="#afa2ff" opacity=".11" transform="rotate(-21 1010 360)">
+    <ellipse cx="1010" cy="360" rx="466" ry="214" stroke-dasharray="4 10"/>
+    <ellipse cx="1010" cy="360" rx="462" ry="208"/>
+  </g>
+  <use href="#star" x="620" y="177" fill="#bca3ff"/><use href="#star" x="1278" y="99" fill="#84fbe1"/>
+  <use href="#star" x="1340" y="505" fill="#d7b8ff"/><use href="#star" x="730" y="605" fill="#83fcf5"/>
+</g></svg>

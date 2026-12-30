@@ -1,0 +1,49 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 340 340" fill="none" stroke-linecap="round" stroke-linejoin="round">
+<defs>
+  <radialGradient id="shell" cx=".32" cy=".18" r=".88">
+    <stop stop-color="#fff"/><stop offset=".44" stop-color="#f1f2ff"/><stop offset=".73" stop-color="#bebbea"/><stop offset=".9" stop-color="#827bc1"/><stop offset="1" stop-color="#615da3"/>
+  </radialGradient>
+  <linearGradient id="ear" x2=".65" y2="1"><stop stop-color="#d6bfff"/><stop offset=".48" stop-color="#9572ff"/><stop offset="1" stop-color="#5046a1"/></linearGradient>
+  <linearGradient id="metal" x2=".4" y2="1"><stop stop-color="#505380"/><stop offset=".5" stop-color="#1d1d41"/><stop offset="1" stop-color="#0f142c"/></linearGradient>
+  <radialGradient id="glass" cx=".4" cy="0" r="1"><stop stop-color="#384172"/><stop offset=".65" stop-color="#121837"/><stop offset="1" stop-color="#0d122a"/></radialGradient>
+  <linearGradient id="shine" x2="1" y2=".15"><stop stop-color="#83fefb"/><stop offset=".5" stop-color="#fff"/><stop offset="1" stop-color="#e1b8ff"/></linearGradient>
+  <radialGradient id="ball" cx=".3" cy=".25" r=".8"><stop stop-color="white"/><stop offset=".4" stop-color="#b4fffc"/><stop offset=".8" stop-color="#55e6d7"/><stop offset="1" stop-color="#50a8d2"/></radialGradient>
+  <filter id="glow" x="-100%" y="-100%" width="300%" height="300%"><feGaussianBlur stdDeviation="5" result="a"/><feMerge><feMergeNode in="a"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+</defs>
+<!-- Magnetic drive, shoulder sockets and small floating manipulators -->
+<g stroke="#131635" stroke-width="5">
+  <rect x="131" y="262" width="78" height="43" rx="21" fill="url(#metal)"/>
+  <path d="M92 208Q64 212 62 249M239 220Q280 233 287 185" stroke-width="20"/>
+  <path d="M95 208Q64 212 62 249M239 220Q280 233 287 185" stroke="#696ca1" stroke-width="7"/>
+  <path d="M84 229C73 212 47 219 37 251S40 300 55 294C70 289 95 249 84 229Z" fill="url(#shell)"/>
+  <path d="M270 214C250 204 270 157 294 147C322 137 323 172 309 194Q291 224 270 214Z" fill="url(#shell)"/>
+  <path d="M264 202Q289 207 303 185Q313 172 312 160" stroke="#b2b2ef" stroke-width="3"/>
+  <path d="M114 187C84 201 86 247 112 274Q165 306 221 274C250 248 250 212 222 187Z" fill="url(#shell)"/>
+  <path d="M110 202Q172 243 227 204" stroke="#7c81bc" stroke-width="12"/>
+  <rect x="139" y="231" width="57" height="32" rx="13" fill="url(#metal)" stroke-width="3"/>
+</g>
+<path d="M156 246L164 253L178 240M152 297H188" stroke="#79ffeb" stroke-width="5" filter="url(#glow)"/>
+<path d="M145 310L151 326M170 313V333M195 310L189 326" stroke="#8cfff2" stroke-width="4" opacity=".85"/>
+<path d="M49 240Q57 225 70 227M286 160Q297 149 304 154" stroke="white" stroke-width="5"/>
+<g transform="rotate(-5 167 129)">
+  <path d="M168 66V30" stroke="#121735" stroke-width="13"/>
+  <path d="M167 63V29" stroke="#a199d4" stroke-width="6"/>
+  <circle cx="168" cy="22" r="14" fill="url(#ball)" stroke="#252343" stroke-width="3" filter="url(#glow)"/>
+  <rect x="25" y="100" width="58" height="83" rx="27" fill="url(#ear)" stroke="#171734" stroke-width="5"/>
+  <rect x="252" y="100" width="58" height="83" rx="27" fill="url(#ear)" stroke="#171734" stroke-width="5"/>
+  <path d="M37 120V147M296 120V147" stroke="#b8b5ff" stroke-width="6"/>
+  <path d="M47 126C47 65 91 47 164 47C240 47 284 63 284 126C284 195 262 215 166 215C70 215 47 194 47 126Z" fill="url(#shell)" stroke="#121532" stroke-width="6"/>
+  <path d="M52 131Q48 51 164 51Q281 49 280 129" stroke="url(#shine)" stroke-width="5"/>
+  <path d="M70 93Q82 70 117 65" stroke="white" stroke-width="6"/>
+  <path d="M62 144C62 97 93 88 160 88C223 88 259 96 259 143C259 187 228 198 160 198C95 198 62 188 62 144Z" fill="url(#glass)" stroke="#6267a2" stroke-width="4"/>
+  <path d="M72 144C73 104 96 96 160 96C192 96 215 98 234 108C177 103 100 119 72 144Z" fill="#a2b5ff" opacity=".13"/>
+  <path d="M75 173Q87 196 157 196Q218 198 241 180" stroke="#75d1df" opacity=".55" stroke-width="3"/>
+  <g fill="#79ffee" filter="url(#glow)">
+    <rect x="105" y="122" width="21" height="38" rx="10.5"/><rect x="193" y="122" width="21" height="38" rx="10.5"/>
+    <path d="M146 161Q158 176 173 161" stroke="#8bfff1" stroke-width="5" fill="none"/>
+  </g>
+  <path d="M92 162h10M218 162h10" stroke="#ffaf8d" stroke-width="5"/>
+  <path d="M267 139v15m5 -14v10" stroke="#494a85" stroke-width="2"/>
+</g>
+<path d="M304 126l7 -13m5 22l15 -5" stroke="#ffcd83" stroke-width="5"/>
+</svg>

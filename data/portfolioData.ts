@@ -1,498 +1,142 @@
-export interface Project {
+export type EvidenceLink = { label: string; href: string };
+export type Project = {
   slug: string;
+  number: string;
   title: string;
-  subtitle: string;
-  description: string;
-  image: string;
-  tags: string[];
-  role: string;
-  duration: string;
-  technologies: string[];
-  problem: string;
-  solution: string;
-  challenges: string;
-  process: string[];
-  results: string[];
-  lessons: string;
-}
-
-export interface TimelineItem {
-  id: number;
-  year: string;
-  title: string;
-  company: string;
-  description: string;
-  category: 'education' | 'experience' | 'creativity' | 'milestone';
-  icon: string;
-}
-
-export interface Course {
-  id: string;
-  title: string;
-  description: string;
-  category: string;
-  lessonsCount: number;
-  duration: string;
-  studentsCount: number;
-  price: string;
-  originalPrice?: string;
-  rating: number;
-  image: string;
-  status: 'published' | 'coming-soon';
-  link?: string;
-}
-
-export interface BlogPost {
-  slug: string;
-  title: string;
-  excerpt: string;
-  date: string;
-  readTime: string;
-  category: string;
-  content: string;
-  image: string;
-}
-
-export interface ResourceItem {
-  id: string;
-  title: string;
-  description: string;
-  category: 'PDF' | 'Template' | 'Checklist' | 'Cheat Sheet';
-  fileSize: string;
-  downloadUrl: string;
-}
-
-export interface ServiceItem {
-  id: string;
-  title: string;
-  description: string;
-  icon: string;
-  pricing: string;
-  features: string[];
-  cta: string;
-}
-
-export const portfolioData = {
-  personalInfo: {
-    name: "Rajesh Choudhary",
-    titles: [
-      "Software Engineer",
-      "Software Quality Assurance Engineer",
-      "Software Tester",
-      "Content Creator",
-      "Freelancer",
-      "Entrepreneur",
-      "Teacher",
-      "Mentor",
-      "Motivator",
-      "Lifelong Learner"
-    ],
-    tagline: "Building technology. Ensuring quality. Helping people grow.",
-    bioIntro: "I wear multiple hats. To me, engineering, testing, teaching, and creating are not separate careers—they are a unified mission to solve problems, construct digital solutions, and inspire growth.",
-    philosophies: [
-      {
-        title: "Quality is Not an Afterthought",
-        text: "Building software is only half the battle. Ensuring it works under pressure, scales gracefully, and delivers a flawless user experience is what separates good software from great software."
-      },
-      {
-        title: "Learn, Build, Teach, Repeat",
-        text: "The best way to master a concept is to explain it to someone else. By creating educational content, courses, and mentoring, I bridge the gap between complex engineering concepts and real-world execution."
-      },
-      {
-        title: "The Multihyphenate Mindset",
-        text: "In a world of hyper-specialization, I choose to be a generalist-expert. Navigating between coding backend APIs, writing automation scripts, scripting content, and building businesses keeps my perspective sharp and innovative."
-      }
-    ],
-    contactLinks: {
-      email: "choudharyrajesh@outlook.com",
-      github: "https://github.com/rajesh",
-      linkedin: "https://linkedin.com/in/rajesh",
-      instagram: "https://instagram.com/rajesh",
-      whatsapp: "https://wa.me/rajesh",
-      calendar: "https://calendly.com/rajesh"
-    }
-  },
-
-  aboutStory: {
-    philosophyTitle: "Bridging Code, Quality, and Community",
-    philosophyBody: "For years, the tech industry has drawn a line between builders (developers) and verifiers (testers). I believe that division is artificial. As a Software Engineer and QA Specialist, I bridge that gap. I build systems with testability in mind, and I test systems with deep engineering context. My work at Adobe and various startup client sites has shown me that high-impact engineering comes from this holistic view. Beyond that, my passion lies in sharing knowledge. Through mentoring, content creation, and courses, I work to make technology accessible, inspiring the next generation of engineers to build with confidence and precision.",
-    impactMetric: "10k+",
-    impactText: "Students and professionals mentored worldwide across software engineering and testing."
-  },
-
-  competencies: [
-    {
-      id: "engineering",
-      title: "Software Engineering",
-      description: "Developing robust, modern web apps and microservices with clean code, solid patterns, and highly performant layouts.",
-      icon: "Code",
-      skills: ["React / Next.js", "TypeScript", "Node.js", "REST APIs", "SQL", "Clean Architecture"]
-    },
-    {
-      id: "testing",
-      title: "Software Testing & QA",
-      description: "Designing end-to-end automation test suites, performance benchmarks, and comprehensive regression test plans.",
-      icon: "CheckSquare",
-      skills: ["Playwright / Selenium", "Postman / API Testing", "CI/CD Pipelines", "Regression & Smoke Testing", "Jira & TestRail"]
-    },
-    {
-      id: "education",
-      title: "Teaching & Mentorship",
-      description: "Translating complex tech stacks and career roadmaps into actionable, engaging curriculums for students.",
-      icon: "GraduationCap",
-      skills: ["Video Production", "Curriculum Design", "Career Roadmaps", "1-on-1 Mentoring", "Live Bootcamps"]
-    },
-    {
-      id: "entrepreneurship",
-      title: "Entrepreneurship & Freelancing",
-      description: "Partnering with global clients to audit systems, scale engineering throughput, and launch tech products.",
-      icon: "Briefcase",
-      skills: ["QA Consulting", "Freelance Delivery", "Product Management", "Brand Strategy", "Content Partnerships"]
-    }
-  ],
-
-  testingSection: {
-    intro: "Quality is the heartbeat of user trust. I build comprehensive test strategies that catch edge cases long before they reach production. Here is my quality engineering stack:",
-    categories: [
-      {
-        title: "Test Execution Types",
-        items: [
-          { name: "Manual Testing", desc: "User-centric exploratory testing focusing on accessibility, usability, and UI flows." },
-          { name: "API Testing", desc: "Validating RESTful APIs for schema compliance, response codes, payloads, and authorization using Postman." },
-          { name: "Regression Testing", desc: "Ensuring new updates do not break existing modules using automated test suites." },
-          { name: "Smoke & Sanity", desc: "Fast-executing suites verifying that critical paths work on staging/production environments." },
-          { name: "Functional Testing", desc: "Checking business requirements against product implementation." }
-        ]
-      },
-      {
-        title: "Tools & Methodologies",
-        items: [
-          { name: "Jira & Bug Tracking", desc: "Structuring defect life cycles, writing clean bug reports, and managing sprint boards." },
-          { name: "SQL Data Verification", desc: "Writing complex queries to audit database status and verify backend persistence." },
-          { name: "Testing Documentation", desc: "Designing structured Defect Reports, Test Plans, and Test Suites." }
-        ]
-      }
-    ],
-    sampleArtifacts: [
-      { name: "Sample Test Plan.pdf", desc: "Standard QA outline for an enterprise dashboard release.", size: "1.2 MB" },
-      { name: "API Test Suite.json", desc: "Postman collection with pre-request scripting and assertions.", size: "450 KB" }
-    ]
-  },
-
-  journeyTimeline: [
-    {
-      id: 1,
-      year: "2018 - 2022",
-      title: "Bachelor of Technology in Computer Science",
-      company: "Engineering University",
-      description: "Laid the mathematical and theoretical foundations of computer science, data structures, and database systems. Graduated with Honors.",
-      category: "education",
-      icon: "Award"
-    },
-    {
-      id: 2,
-      year: "2021",
-      title: "First Software QA Internship",
-      company: "Fast-Growing Tech Startup",
-      description: "Introduced to the software testing lifecycle. Wrote 200+ manual test cases and automated basic flows using Selenium.",
-      category: "experience",
-      icon: "Briefcase"
-    },
-    {
-      id: 3,
-      year: "2022 - 2024",
-      title: "Quality Assurance Engineer",
-      company: "Adobe",
-      description: "Ensured the quality of cloud products. Handled comprehensive API integration testing, visual regression testing, and cross-platform compatibility suites.",
-      category: "experience",
-      icon: "AdobeLogo"
-    },
-    {
-      id: 4,
-      year: "2023",
-      title: "Content Creation Kickoff",
-      company: "YouTube & LinkedIn",
-      description: "Started sharing daily programming tips, software testing roadmaps, and motivational stories, growing a community of engineering enthusiasts.",
-      category: "creativity",
-      icon: "Youtube"
-    },
-    {
-      id: 5,
-      year: "2024 - Present",
-      title: "Freelancer & QA Consultant",
-      company: "Self-Employed",
-      description: "Consulted startups on setting up automated CI/CD checks, auditing API robustness, and building custom web applications.",
-      category: "experience",
-      icon: "Zap"
-    },
-    {
-      id: 6,
-      year: "2025",
-      title: "Launching Digital Courses",
-      company: "Rajesh Academy",
-      description: "Created comprehensive modules on API testing and Web Automation, helping hundreds transition from manual QA to automation engineer roles.",
-      category: "milestone",
-      icon: "BookOpen"
-    },
-    {
-      id: 7,
-      year: "2026 & Beyond",
-      title: "Future Vision: Scaling Impact",
-      company: "Next Gen Systems",
-      description: "Building automated testing SaaS platforms and establishing a physical training institute to nurture tech talent globally.",
-      category: "milestone",
-      icon: "Compass"
-    }
-  ] as TimelineItem[],
-
-  projects: [
-    {
-      slug: "qa-orchestrator",
-      title: "QA Orchestrator Framework",
-      subtitle: "Enterprise-grade CI/CD Test Runner",
-      description: "An automated dashboard that triggers, monitors, and aggregates results from Playwright, Selenium, and Postman API runs, visualising real-time test coverage and logs.",
-      image: "project-dashboard.jpg",
-      tags: ["TypeScript", "Next.js", "Playwright", "Docker", "Node.js"],
-      role: "Lead QA Architect & Full Stack Engineer",
-      duration: "4 Months",
-      technologies: ["Next.js 14", "Docker", "Playwright", "Tailwind CSS", "Redis", "Postgres"],
-      problem: "A major enterprise client had fragmented test reports across Jenkins, Github Actions, and custom machines. Teams spent 10+ hours weekly manually diagnosing test failures and tracking down logs.",
-      solution: "Built a centralized test orchestration system that uses Docker runners to launch tests in parallel. It automatically parses Junit XML, matches logs to test steps, and presents analytics inside an interactive dashboard.",
-      challenges: "Managing real-time event streaming for hundreds of parallel test runs. Solved this using Redis pub/sub and Server-Sent Events (SSE) in the Next.js API layer.",
-      process: [
-        "Analyzed existing test pipelines across 4 repositories.",
-        "Designed the database schema for projects, test runs, test suites, and test cases.",
-        "Implemented Docker-based executor runners to spin up test agents on-demand.",
-        "Created an intuitive frontend with status filter views, error code grouping, and logs terminal."
-      ],
-      results: [
-        "Reduced manual test review time by 85%.",
-        "Decreased total pipeline execution duration by 42% through parallel containerization.",
-        "Zero-configuration setup for developers, enabling self-service test runs."
-      ],
-      lessons: "Centralized logging requires strict log parsing formats. Enforcing standardized Junit reporting across teams solved major reporting edge cases."
-    },
-    {
-      slug: "api-mocking-engine",
-      title: "MockForge Engine",
-      subtitle: "Dynamic Mock API Service for QA Teams",
-      description: "A developer tool that generates real-time, programmable mock API endpoints with custom latency, status codes, and JSON schemas to simulate downstream dependencies.",
-      image: "project-ai.jpg",
-      tags: ["Node.js", "Express", "React", "TypeScript", "Tailwind"],
-      role: "Creator & Solo Developer",
-      duration: "2 Months",
-      technologies: ["React", "Vite", "Node.js", "Express", "SQLite", "Monaco Editor"],
-      problem: "Frontend and QA teams frequently experienced blockers because backend API specs were still in development, or downstream sandbox environments were unstable.",
-      solution: "Created MockForge, allowing users to define dynamic mocks via UI. Developers can write short JS script snippets in an embedded Monaco Editor to program mock behaviors based on request payloads.",
-      challenges: "Executing user-submitted code snippets safely on the backend node server to evaluate custom mock responses. Resolved this by running scripts inside isolated vm2 nodes.",
-      process: [
-        "Designed the UI schema using Tailwind and Shadcn-inspired styling.",
-        "Configured wildcard routing on Express server to capture mock requests.",
-        "Created mock dashboard interface with latency controls, body-matching rules, and active logs."
-      ],
-      results: [
-        "Enabled parallel frontend development, saving 4-6 sprint days per milestone.",
-        "Created stable environment simulations for QA smoke runs, resulting in 99% test stability.",
-        "Adopted by 3 engineering squads, managing over 50k mock calls daily."
-      ],
-      lessons: "Providing pre-built mock templates (like standard CRUD models) drastically increases tool adoption rate over forcing developers to code mocks from scratch."
-    },
-    {
-      slug: "creative-spaces",
-      title: "EduFlow Platform",
-      subtitle: "LMS for Interactive Learning & Testing Courses",
-      description: "A premium, minimalist course hosting platform focusing on video lectures, interactive coding quizzes, assignments tracking, and custom certificate generation.",
-      image: "project-creatives.jpg",
-      tags: ["Next.js", "Stripe", "Prisma", "PostgreSQL", "Mux Video"],
-      role: "Full Stack Engineer & Content Director",
-      duration: "5 Months",
-      technologies: ["Next.js App Router", "Tailwind CSS", "Prisma", "Supabase", "Stripe API", "Mux SDK"],
-      problem: "Third-party course hosting options have high commission fees, lack specialized coding workspace components, and do not fit a premium brand identity.",
-      solution: "Developed a custom, lightweight LMS built on Next.js. Features secure stream rendering via Mux, dynamic quiz validation, and a custom student workspace. Fully integrated with Stripe for seamless, multi-currency course purchase flow.",
-      challenges: "Securing video files from illegal downloads. Solved by implementing dynamic signed-cookie URLs through Mux SDK, preventing direct sharing of video sources.",
-      process: [
-        "Mapped out the user flows: guest browsing, checkout, learning workspace, and course completion.",
-        "Built responsive media streaming workspace using React player hooks.",
-        "Configured webhooks for Stripe checkout to handle automated course enrollment and receipt mailing."
-      ],
-      results: [
-        "Achieved 100% platform control, eliminating 10% platform service fees.",
-        "Flawless stream performance with sub-second video buffer time via Mux CDN.",
-        "Successfully registered and completed checkouts for over 1,500 students in the first 30 days."
-      ],
-      lessons: "For educational products, the onboarding speed is everything. Removing barriers (e.g. allowing guest cart checkouts) increased conversions by 18%."
-    }
-  ] as Project[],
-
-  contentCreator: {
-    stats: {
-      subscribers: "50K+",
-      impressions: "5M+",
-      videosCount: "120+",
-      collaborations: "15+"
-    },
-    channels: [
-      { name: "YouTube", handle: "@RajeshChoudharyQA", link: "https://youtube.com", icon: "Youtube", desc: "Tutorials on Web Automation, Playwright, API Testing, and Software Engineering. I explain complex workflows in short, understandable breakdowns.", followers: "32k Subscribers" },
-      { name: "LinkedIn", handle: "rajesh-choudhary", link: "https://linkedin.com", icon: "Linkedin", desc: "Thought leadership, testing strategies, bug-hunting case studies, and career tips for QA engineers transitioning into automation roles.", followers: "15k Connections" },
-      { name: "Instagram", handle: "@rajesh.builds", link: "https://instagram.com", icon: "Instagram", desc: "Behind-the-scenes of building a portfolio, content creation gear, coding routines, and daily motivation.", followers: "8k Followers" }
-    ],
-    milestones: [
-      { year: "2023", title: "Channel Launched", desc: "Uploaded the first crash course on Postman API testing, gaining 1,000 subscribers in the first month." },
-      { year: "2024", title: "10K Subscribers & Adobe QA Series", desc: "Created the viral series 'QA inside Adobe', detailing testing standards of global SaaS systems." },
-      { year: "2025", title: "50K Community & Premium Partnerships", desc: "Partnered with global QA tools like BrowserStack and Postman to bring tutorials to a wider audience." }
-    ],
-    videos: [
-      { id: "v1", title: "Playwright Framework Tutorial (Zero to Production)", url: "https://www.youtube.com/embed/dQw4w9WgXcQ", views: "45K views" },
-      { id: "v2", title: "API Testing with Postman - Complete Guide", url: "https://www.youtube.com/embed/dQw4w9WgXcQ", views: "88K views" }
-    ]
-  },
-
-  services: [
-    {
-      id: "qa-consulting",
-      title: "QA Architecture Consulting",
-      description: "Complete review of your engineering pipelines. I will assess your test plans, design an automation roadmap using Playwright/Selenium, and integrate automated checks in CI/CD.",
-      icon: "Shield",
-      pricing: "Starting at $1,500/project",
-      features: [
-        "Audit of current codebase & manual QA process",
-        "CI/CD testing pipeline integration plan",
-        "Playwright or Cypress boilerplate setup",
-        "Standard Bug reporting & tracking templates"
-      ],
-      cta: "Schedule Audit"
-    },
-    {
-      id: "freelance-dev",
-      title: "Custom Full-Stack Development",
-      description: "Building responsive, modern, and highly interactive websites and dashboards using React, Next.js, and TypeScript, optimized for speed, design, and search engine optimization.",
-      icon: "Code",
-      pricing: "Starting at $2,000/website",
-      features: [
-        "Premium minimalist layout (Apple/Stripe inspired)",
-        "Mobile-first responsive styling with Tailwind",
-        "Performance optimization (95+ Lighthouse score)",
-        "Search engine optimization (SEO) integration"
-      ],
-      cta: "Work With Me"
-    },
-    {
-      id: "career-mentorship",
-      title: "1-on-1 QA Career Mentorship",
-      description: "Personalized path to scale your career from manual testing to Test Automation Architect or Full Stack QA. I review your resume, run mock interviews, and teach you API/web automation.",
-      icon: "GraduationCap",
-      pricing: "$250/month",
-      features: [
-        "Weekly 45-minute coaching call",
-        "Resume audit & LinkedIn optimization",
-        "Custom roadmap for Playwright/API testing",
-        "Mock technical interview & feedback session"
-      ],
-      cta: "Apply for Mentorship"
-    }
-  ] as ServiceItem[],
-
-  courses: [
-    {
-      id: "playwright-mastery",
-      title: "Enterprise Playwright Automation Masterclass",
-      description: "Master modern web automation. Learn dynamic page routing, storage state sharing, mock APIs, parallel execution, and CI/CD integration using Playwright and TypeScript.",
-      category: "Automation",
-      lessonsCount: 42,
-      duration: "12 Hours",
-      studentsCount: 840,
-      price: "$99",
-      originalPrice: "$199",
-      rating: 4.9,
-      image: "project-dashboard.jpg",
-      status: "published",
-      link: "#"
-    },
-    {
-      id: "api-testing-pro",
-      title: "API Testing & Automation Pro with Postman",
-      description: "Go from basic GET/POST requests to writing dynamic assertions, chaining variables, scripting environment logic, and automating run setups inside Postman collections.",
-      category: "API Testing",
-      lessonsCount: 28,
-      duration: "7 Hours",
-      studentsCount: 1205,
-      price: "$49",
-      originalPrice: "$99",
-      rating: 4.8,
-      image: "project-ai.jpg",
-      status: "published",
-      link: "#"
-    },
-    {
-      id: "qa-career-blueprint",
-      title: "QA to SDET Career Blueprint",
-      description: "A complete non-technical to technical roadmap. Build programming fundamentals, understand OOP, database operations, and learn how to construct automation frameworks.",
-      category: "Career",
-      lessonsCount: 60,
-      duration: "20 Hours",
-      studentsCount: 0,
-      price: "$149",
-      rating: 0,
-      image: "project-creatives.jpg",
-      status: "coming-soon"
-    }
-  ] as Course[],
-
-  blogs: [
-    {
-      slug: "why-manual-qa-is-not-dying",
-      title: "Why Manual Testing is Not Dying (And How to Be Great At It)",
-      excerpt: "Despite the rise of Playwright and AI tools, human exploratory testing remains vital. Here is how manual testers can provide high business value.",
-      date: "May 12, 2026",
-      readTime: "5 min read",
-      category: "Software Testing",
-      content: `The tech world is obsessed with automation. From Playwright scripts to AI bug detectors, the common narrative is that manual software testing is obsolete. But here is the truth: automation only catches the bugs you expect it to look for. It doesn't explore. It doesn't empathize with the user.
-
-In this post, we discuss:
-- The limitations of automation scripting.
-- Why exploratory testing is irreplaceable for user experience.
-- How to write bug reports that developers actually want to read.
-- Transitioning from reactive testing to proactive product analysis.`,
-      image: "project-ai.jpg"
-    },
-    {
-      slug: "postman-dynamic-variables",
-      title: "Postman Automation: Scripting Dynamic Collections",
-      excerpt: "Automate your API flows in Postman. Learn how to write pre-request scripts and assertions to chain token headers automatically.",
-      date: "April 18, 2026",
-      readTime: "7 min read",
-      category: "API Testing",
-      content: `API testing is much more than calling a URL and checking if it returns a 200 OK. Standard systems require authentication, token expiry checks, and chaining inputs from previous endpoints. Doing this manually for every request is tedious.
-
-In this guide, we dive into:
-- Setting up collection variables and environments.
-- Writing pre-request scripts to generate dynamic timestamps.
-- Capturing authorization tokens and setting them for follow-up requests.
-- Asserting JSON Schema structures to ensure backward compatibility.`,
-      image: "project-dashboard.jpg"
-    },
-    {
-      slug: "freelancing-as-a-tester",
-      title: "How I Built a QA Consulting Freelance Business",
-      excerpt: "Step-by-step breakdown of how to find international clients, audit codebases, and charge premium rates for quality engineering services.",
-      date: "March 02, 2026",
-      readTime: "8 min read",
-      category: "Business",
-      content: `Moving from a standard engineering job to freelancing can be terrifying. For QA engineers, it is even harder because clients rarely look for 'manual testers' on contract sites. The trick is to position yourself not as a tester, but as a Quality Consultant who saves engineering hours.
-
-I explain the complete system I used:
-- Identifying high-ticket startups in need of automation structures.
-- Pitching value: reducing pipeline duration and bug leakage.
-- Pricing your services by value, not by hour.
-- Maintaining long-term retainer agreements.`,
-      image: "project-creatives.jpg"
-    }
-  ] as BlogPost[],
-
-  resources: [
-    { id: "res1", title: "Enterprise QA Test Plan Template", description: "A detailed Word/PDF template that outlines scopes, environments, test cycles, and sign-off criteria.", category: "Template", fileSize: "140 KB", downloadUrl: "#" },
-    { id: "res2", title: "Postman Assertions Cheat Sheet", description: "Quick reference of common Javascript scripts inside Postman for validation.", category: "Cheat Sheet", fileSize: "85 KB", downloadUrl: "#" },
-    { id: "res3", title: "Playwright Setup Checklist", description: "A step-by-step PDF check list for setting up Playwright from scratch in a new project.", category: "Checklist", fileSize: "110 KB", downloadUrl: "#" },
-    { id: "res4", title: "Resume Blueprint for QA Engineers", description: "Recruiter-optimized resume layout that got me interviewed at Adobe and various high-paying startups.", category: "PDF", fileSize: "220 KB", downloadUrl: "#" }
-  ] as ResourceItem[]
+  eyebrow: string;
+  summary: string;
+  stack: string[];
+  focus: string[];
+  context: string;
+  approach: string[];
+  verification: string[];
+  boundaries: string[];
+  repo: string;
+  evidence: EvidenceLink[];
+  visual?: { src: string; alt: string; sourceHref: string };
 };
+
+export const githubProfile = "https://github.com/rajesh26062";
+export const publicLinks = {
+  instagram: "https://www.instagram.com/_rajeshtalks_/",
+  youtube: "https://www.youtube.com/@rajeessshhhh",
+  threads: "https://www.threads.com/@_rajeshtalks_",
+  linkedin: "https://www.linkedin.com/in/rajeshkchaudhary/",
+  upwork: "https://www.upwork.com/freelancers/~01dbf59d17ce6f2c23",
+  email: "mailto:rajeshtalks26@gmail.com",
+};
+
+export const projects: Project[] = [
+  {
+    slug: "facial-recognition-attendance-system",
+    number: "01",
+    title: "Facial Recognition Attendance System",
+    eyebrow: "Desktop application · Privacy-aware QA",
+    summary: "A local Python desktop learning project for a synthetic student roster, attendance review, CSV workflows and consented face samples.",
+    stack: ["Python 3.11", "Tkinter", "OpenCV LBPH", "MySQL", "unittest"],
+    focus: ["Synthetic data", "Desktop regression", "Camera boundaries"],
+    context: "The application combines account flows, roster changes, attendance records and an optional camera workflow. Verification checked persistence and cancellation without treating a small demo as a reliable biometric system.",
+    approach: [
+      "Separated offline regression from desktop integration and supervised camera checks.",
+      "Used fictional records and synthetic image textures in automated tests; checked CSV and database results independently.",
+      "Documented human observations separately from AI-assisted GUI checks and automated results.",
+    ],
+    verification: [
+      "The documented candidate ran 19 offline and 10 desktop integration tests with no failures.",
+      "The master-branch GitHub Actions offline checks completed successfully.",
+      "A supervised, single-participant GUI follow-up exercised capture, training, recognition, import and save with consent.",
+    ],
+    boundaries: [
+      "Hosted CI covers offline checks; it does not operate a physical camera or desktop GUI.",
+      "One participant cannot establish recognition accuracy or performance on other devices.",
+      "This is for fictional demo data, not real attendance decisions.",
+    ],
+    repo: "https://github.com/rajesh26062/FacialRecognitionAttendanceSystem",
+    visual: {
+      src: "/project-evidence/facial-attendance.png",
+      alt: "Sanitized synthetic attendance table from the Facial Recognition Attendance System README",
+      sourceHref: "https://github.com/rajesh26062/FacialRecognitionAttendanceSystem/blob/master/docs/screenshots/attendance.png",
+    },
+    evidence: [
+      { label: "README and scope", href: "https://github.com/rajesh26062/FacialRecognitionAttendanceSystem#readme" },
+      { label: "Validation report", href: "https://github.com/rajesh26062/FacialRecognitionAttendanceSystem/blob/master/docs/validation.md" },
+      { label: "Execution record", href: "https://github.com/rajesh26062/FacialRecognitionAttendanceSystem/blob/master/docs/manual-qa/execution-results.md" },
+      { label: "Passing hosted check", href: "https://github.com/rajesh26062/FacialRecognitionAttendanceSystem/actions/runs/52154611089" },
+    ],
+  },
+  {
+    slug: "user-auth",
+    number: "02",
+    title: "User Auth",
+    eyebrow: "Authentication · Risk-based testing",
+    summary: "A focused Spring Boot authentication project covering registration, JWT access and refresh sessions, CSRF, and a protected profile.",
+    stack: ["Java 21", "Spring Boot", "Spring Security", "JWT", "MySQL", "Maven", "JUnit", "Playwright"],
+    focus: ["Session lifecycle", "API integration", "Browser automation"],
+    context: "Authentication needs more than a happy-path login check. This project tests validation, duplicate accounts, token refresh, logout and isolation around a small browser UI.",
+    approach: [
+      "Kept access tokens in memory and used a hashed, rotating refresh session with an HttpOnly cookie.",
+      "Covered backend and API risks with integration tests, then exercised core user flows in Playwright.",
+      "Recorded human-reported results separately from AI-assisted GUI and automated runs.",
+    ],
+    verification: [
+      "The final documented backend suite contains 18 distinct passing tests.",
+      "Four distinct Playwright methods passed in Chromium and WebKit; hosted CI completed successfully on master.",
+      "The browser suite checks registration, invalid login, profile/reload/logout and a 390px layout.",
+    ],
+    boundaries: [
+      "Firefox automation was blocked locally by a timeout and is not counted as a pass.",
+      "Concurrent refresh has a documented multi-tab limitation.",
+      "This local portfolio project is not deployed or penetration-tested.",
+    ],
+    repo: "https://github.com/rajesh26062/User_Auth",
+    visual: {
+      src: "/project-evidence/user-auth-dashboard.png",
+      alt: "Sanitized protected profile dashboard from the User Auth README",
+      sourceHref: "https://github.com/rajesh26062/User_Auth/blob/master/docs/screenshots/dashboard-profile.png",
+    },
+    evidence: [
+      { label: "README and scope", href: "https://github.com/rajesh26062/User_Auth#readme" },
+      { label: "QA execution matrix", href: "https://github.com/rajesh26062/User_Auth/blob/master/docs/session-4-results.md" },
+      { label: "Risk-based test plan", href: "https://github.com/rajesh26062/User_Auth/blob/master/docs/session-4-test-plan.md" },
+      { label: "Passing hosted CI", href: "https://github.com/rajesh26062/User_Auth/actions/runs/52488412852" },
+    ],
+  },
+  {
+    slug: "product-catalog-service-proxy",
+    number: "03",
+    title: "Product Catalog Service Proxy",
+    eyebrow: "REST API · Contract and failure testing",
+    summary: "A Spring Boot product API with storage and FakeStore-compatible proxy modes, tested against synthetic and stubbed dependencies.",
+    stack: ["Java 17", "Spring Boot", "Spring Data JPA", "Maven", "H2", "MySQL config"],
+    focus: ["Two service modes", "Validation", "Downstream failures"],
+    context: "A stable product contract must behave predictably whether data comes from local storage or a configured external provider. Verification covers input validation, response mapping and controlled upstream failures.",
+    approach: [
+      "Tested controller, service, client and integration layers in both modes.",
+      "Used H2 for synthetic storage and a local stub for FakeStore-compatible responses, including malformed or unavailable responses.",
+      "Checked status and response shape through a separate AI-assisted loopback HTTP run.",
+    ],
+    verification: [
+      "The final documented clean package run passed 15 unique tests, with no failures, errors or skips.",
+      "A separate AI-assisted loopback run matched 19 of 19 expected HTTP statuses against the packaged JAR and a local stub.",
+      "The master-branch GitHub Actions test and package workflow completed successfully.",
+    ],
+    boundaries: [
+      "The HTTP checks did not use the live FakeStore provider or real MySQL.",
+      "FakeStore writes are provider-simulated, not durable local persistence.",
+      "Authentication and category endpoints are outside the implemented scope.",
+    ],
+    repo: "https://github.com/rajesh26062/ProductCatelogServiceProxy",
+    evidence: [
+      { label: "README and scope", href: "https://github.com/rajesh26062/ProductCatelogServiceProxy#readme" },
+      { label: "Verification report", href: "https://github.com/rajesh26062/ProductCatelogServiceProxy/blob/master/docs/LOCAL_VERIFICATION_REPORT.md" },
+      { label: "Sanitized API checks", href: "https://github.com/rajesh26062/ProductCatelogServiceProxy/blob/master/docs/API_CHECK_RESULTS.json" },
+      { label: "Passing hosted CI", href: "https://github.com/rajesh26062/ProductCatelogServiceProxy/actions/runs/52542374042" },
+    ],
+  },
+];
+
+export const skills = [
+  { title: "QA and automation", items: ["Playwright", "Postman", "Jira", "TestRail", "GitHub Actions"] },
+  { title: "Development", items: ["Java", "Spring Boot", "React", "Next.js", "JavaScript"] },
+  { title: "Data and systems", items: ["MySQL", "SQL", "Python", "OpenCV"] },
+];
