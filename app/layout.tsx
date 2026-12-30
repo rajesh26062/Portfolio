@@ -1,32 +1,28 @@
-"use strict";
-
 import type { Metadata } from "next";
-import "./globals.css";
 import Navbar from "@/components/Navbar";
 import Footer from "@/components/Footer";
+import "./globals.css";
 
 export const metadata: Metadata = {
-  title: "Rajesh Choudhary | Software Engineer & Creator",
-  description: "Digital headquarters of Rajesh Choudhary — Software Engineer, QA Specialist, and Creator of Rajesh Talks.",
-  keywords: ["Rajesh Choudhary", "Software Engineer", "QA Engineer", "Rajesh Talks", "Portfolio", "Next.js", "React", "TypeScript"],
+  title: {
+    default: "Rajesh | QA Engineering Portfolio",
+    template: "%s | Rajesh",
+  },
+  description: "QA engineering portfolio with documented automation, API testing and project evidence.",
+  robots: { index: false, follow: false },
 };
 
-export default function RootLayout({
-  children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html lang="en" className="h-full scroll-smooth">
-      <body className="bg-zinc-950 text-zinc-100 min-h-full flex flex-col font-sans antialiased selection:bg-amber-500 selection:text-zinc-950">
+    <html lang="en">
+      <head>
+        <link rel="preload" href="/space-grotesk-latin.woff2" as="font" type="font/woff2" crossOrigin="anonymous" />
+      </head>
+      <body>
+        <a className="skip-link" href="#main">Skip to content</a>
         <Navbar />
-        {/* Main wrapper with top padding to offset fixed Navbar (h-16) */}
-        <main className="flex-grow pt-16">
-          {children}
-        </main>
+        <main id="main">{children}</main>
         <Footer />
-        <script dangerouslySetInnerHTML={{__html:"window.va=window.va||function(){(window.vaq=window.vaq||[]).push(arguments)};"}} />
-        <script defer src="/_vercel/insights/script.js" />
       </body>
     </html>
   );
