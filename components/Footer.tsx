@@ -11,6 +11,8 @@ export default function Footer() {
           <p className="footer-line">Build clearly. Test carefully. Show the evidence.</p>
         </div>
         <div className="footer-links">
+          <Link href="/">Home</Link>
+          <Link href="/about">About</Link>
           <Link href="/work">Work</Link>
           <Link href="/services">Services</Link>
           <Link href="/rajesh-talks">Rajesh Talks</Link>

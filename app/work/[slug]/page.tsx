@@ -42,10 +42,10 @@ export default async function CaseStudy({ params }: Props) {
         <div className="case-content">
           {project.visual && (
             <figure className="case-visual">
-              <Image src={project.visual.src} alt={project.visual.alt} unoptimized
+              <Image src={project.visual.src} alt={project.visual.alt} loading="eager" fetchPriority="high" unoptimized
                 width={project.number === "01" ? 2560 : 1280}
                 height={project.number === "01" ? 1290 : 800} />
-              <figcaption><a href={project.visual.sourceHref} target="_blank" rel="noopener noreferrer">Sanitized visual from the public README <ArrowUpRight size={14} aria-hidden="true" /></a></figcaption>
+              <figcaption><a href={project.visual.sourceHref} target="_blank" rel="noopener noreferrer">View original project evidence <ArrowUpRight size={14} aria-hidden="true" /></a></figcaption>
             </figure>
           )}
           <section><span className="case-section-number">01 / Context</span><h2>What needed checking</h2><p>{project.context}</p></section>

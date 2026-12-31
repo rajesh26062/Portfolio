@@ -45,7 +45,7 @@ function Scene({ active, onPick, failed, onFailure, still }: {
         <div className="world" data-stop={active}>
           <Image unoptimized loading="eager" src="/lab.svg" alt="" width={900} height={720} onError={onFailure} />
           <div className="companion">
-            <Image unoptimized loading="eager" src="/companion.svg" alt="" width={340} height={340} onError={onFailure} />
+            <Image unoptimized loading="eager" src="/rajesh.webp" alt="" width={340} height={340} onError={onFailure} />
           </div>
         </div>
         {stations.map(({ name, x, y }, i) =>

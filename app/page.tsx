@@ -39,6 +39,7 @@ export default function Home() {
         <div className="container">
           <p className="eyebrow">Working toolkit</p>
           <h2>Tools I use</h2>
+          <p>I use Postman, Jira and TestRail in my professional QA work.</p>
           {skills.map((group) => <div className="tool-row" key={group.title}>
             <h3>{group.title}</h3><ul className="tag-list">{group.items.map(item => <li key={item}>{item}</li>)}</ul>
           </div>)}

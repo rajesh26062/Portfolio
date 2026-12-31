@@ -23,7 +23,6 @@ export const publicLinks = {
   threads: "https://www.threads.com/@_rajeshtalks_",
   linkedin: "https://www.linkedin.com/in/rajeshkchaudhary/",
   upwork: "https://www.upwork.com/freelancers/~01dbf59d17ce6f2c23",
-  email: "mailto:rajeshtalks26@gmail.com",
 };
 
 export const projects: Project[] = [
@@ -125,6 +124,11 @@ export const projects: Project[] = [
       "FakeStore writes are provider-simulated, not durable local persistence.",
       "Authentication and category endpoints are outside the implemented scope.",
     ],
+    visual: {
+      src: "/project-evidence/catalog.png",
+      alt: "Storage API checks showing expected and actual HTTP 200 for an empty list and 400 for an invalid product ID.",
+      sourceHref: "https://github.com/rajesh26062/ProductCatelogServiceProxy/blob/master/docs/API_CHECK_RESULTS.json",
+    },
     repo: "https://github.com/rajesh26062/ProductCatelogServiceProxy",
     evidence: [
       { label: "README and scope", href: "https://github.com/rajesh26062/ProductCatelogServiceProxy#readme" },

@@ -13,8 +13,8 @@ export default function ProjectCard({ project, detailed = false }: { project: Pr
     <article className={`project-card mission-${project.number}`}>
       {image ?
         <a className="project-visual" href={image.sourceHref} target="_blank" rel="noopener noreferrer">
-          <Image src={image.src} alt={image.alt} unoptimized fill />
-          <span>README screenshot <ArrowUpRight size={14} aria-hidden /></span>
+          <Image src={image.src} alt={image.alt} loading="eager" unoptimized fill />
+          <span>View evidence <ArrowUpRight size={14} aria-hidden /></span>
         </a> :
         <div className="project-visual"><Illustration subject={art} /></div>
       }
@@ -26,7 +26,7 @@ export default function ProjectCard({ project, detailed = false }: { project: Pr
         <h3><Link href={path}>{project.title}</Link></h3>
         <p>{project.summary}</p>
         {detailed && <p className="result">{project.verification[0]}</p>}
-        <ul className="tag-list" aria-label="Technologies">{project.stack.slice(0, 3).map(item => <li key={item}>{item}</li>)}</ul>
+        <ul className="tag-list" aria-label="Technologies">{project.stack.map(item => <li key={item}>{item}</li>)}</ul>
         <Link className="text-link" href={path}>Read case study <ArrowUpRight size={17} aria-hidden /></Link>
       </div>
     </article>
