@@ -17,9 +17,10 @@ export default function About() {
           <p className="eyebrow">Career archive</p>
           <h1>Rajesh Kishor <em>Chaudhary.</em></h1>
           <p>I’m a Software QA Tester and Web Developer based in Badlapur, Maharashtra. My work spans QA, product analysis, partnerships and web development.</p>
+          <a className="button button-secondary resume-download" href="/Rajesh-Chaudhary.pdf" download>Download résumé (PDF)</a>
         </div>
         <div className="archive-art">
-          <Image unoptimized src="/companion.svg" alt="" width={290} height={290} />
+          <Image unoptimized src="/rajesh.webp" alt="Rajesh Kishor Chaudhary" width={290} height={290} />
           <span aria-hidden="true">QA</span>
         </div>
       </div>
@@ -58,6 +59,7 @@ export default function About() {
         <div className="editorial-label"><span>04 / Skills</span></div>
         <div className="editorial-body">
           <h2>Working toolkit</h2>
+          <p>I use Postman, Jira and TestRail in my professional QA work.</p>
           <div className="resume-skills">{skills.map((group) => <div key={group.title}><h3>{group.title}</h3><p>{group.items.join(" · ")}</p></div>)}</div>
         </div>
       </div>

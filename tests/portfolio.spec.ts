@@ -72,13 +72,17 @@ test("mobile menu is keyboard operable and no page overflows", async ({ page }) 
 
 test("contact uses approved links and has no fake submission", async ({ page }) => {
   await page.goto("/contact");
-  await expect(page.getByRole("link", { name: /Brand email/ })).toHaveAttribute("href", "mailto:rajeshtalks26@gmail.com");
+  await expect(page.locator('a[href^="mailto:"]')).toHaveAttribute("href", "mailto:rajeshkishorchaudhary26@gmail.com");
+  await expect(page.getByText("rajeshtalks26@gmail.com")).toHaveCount(0);
   await expect(page.locator('.contact-card[href="https://github.com/rajesh26062"]')).toHaveAttribute("href", "https://github.com/rajesh26062");
   await expect(page.locator('.contact-card[href="https://www.linkedin.com/in/rajeshkchaudhary/"]')).toHaveCount(1);
   await expect(page.locator('.contact-card[href="https://www.upwork.com/freelancers/~01dbf59d17ce6f2c23"]')).toHaveCount(1);
   await expect(page.locator("form")).toHaveCount(0);
   await expect(page.getByText(/message sent successfully/i)).toHaveCount(0);
   await page.goto("/rajesh-talks");
+  await expect(page.locator('a[href^="mailto:"]')).toHaveAttribute("href", "mailto:rajeshtalks26@gmail.com");
+  await expect(page.getByText("For brand collaborations only")).toBeVisible();
+  await expect(page.getByText("rajeshkishorchaudhary26@gmail.com")).toHaveCount(0);
   await expect(page.getByRole("link", { name: /Rajesh Talks on Instagram/ })).toHaveAttribute("href", "https://www.instagram.com/_rajeshtalks_/");
   await expect(page.getByRole("link", { name: /YouTube/ })).toHaveAttribute("href", "https://www.youtube.com/@rajeessshhhh");
   await expect(page.getByRole("link", { name: /Threads/ })).toHaveAttribute("href", "https://www.threads.com/@_rajeshtalks_");
@@ -88,7 +92,8 @@ test("header stays sticky and public project visuals load", async ({ page }) => 
   await page.goto("/work");
   await expect(page.locator("header.site-header")).toHaveCSS("position", "sticky");
   const images = page.locator("article.project-card img");
-  await expect(images).toHaveCount(2);
+  await expect(images).toHaveCount(3);
+  await expect(page.locator("header.site-header")).toHaveCSS("background-color", "rgb(10, 11, 21)");
   for (let index = 0; index < await images.count(); index += 1) {
     await images.nth(index).scrollIntoViewIfNeeded();
     await images.nth(index).evaluate(image => (image as HTMLImageElement).decode());

@@ -8,6 +8,8 @@ export const metadata: Metadata = {
   description: "Contact Rajesh about software QA and website development.",
 };
 
+const contactEmail = "rajeshkishorchaudhary26@gmail.com";
+
 export default function Contact() {
   return (
     <div className="container page-shell contact-shell">
@@ -16,11 +18,12 @@ export default function Contact() {
           <p className="eyebrow">Comms console</p>
           <h1>Let’s <em>talk.</em></h1>
           <p>Hiring for a QA role or planning a website? Tell me what you’re working on and where you’d like help.</p>
-          <a className="email-link" href={publicLinks.email}>
-            <Mail size={22} aria-hidden /><span className="sr-only">Brand email </span>
-            {publicLinks.email.slice(7)}<ArrowUpRight size={21} aria-hidden />
+          <a className="email-link" href={`mailto:${contactEmail}`}>
+            <Mail size={22} aria-hidden /><span className="sr-only">Contact email </span>
+            <span>{contactEmail}</span><ArrowUpRight size={21} aria-hidden />
           </a>
           <p className="contact-note">Opens your email app. You can also copy the address.</p>
+          <a className="button button-secondary resume-download" href="/Rajesh-Chaudhary.pdf" download>Download résumé (PDF)</a>
         </div>
         <Illustration subject="contact" />
       </div>
