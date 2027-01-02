@@ -29,7 +29,7 @@ export default function About() {
         <div className="editorial-body">
           <h2>Experience & education</h2>
           <div className="timeline-list">
-            <div><span>May 2026 — present</span><div><h3>Zencommerce India</h3><p>Business analysis, QA and product leadership, with partnership responsibilities.</p></div></div>
+            <div><span>May 2026 — present</span><div><h3>Zencommerce India</h3><p>BA + QA Product Lead + Partnerships Manager</p></div></div>
             <div><span>May 2025 — May 2026</span><div><h3>Word Publishing</h3><p>Vendor Quality Engineer on Adobe C2PA and Content Credentials projects.</p></div></div>
             <div><span>May — July 2024</span><div><h3>Infosys Springboard internship</h3><p>Internship experience in the 2024 learning and delivery period.</p></div></div>
           </div>

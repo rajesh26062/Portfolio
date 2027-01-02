@@ -1,5 +1,7 @@
 import Link from "next/link";
 
+export const metadata = { title: { absolute: "Page not found | Rajesh Chaudhary" } };
+
 export default function NotFound() {
   return (
     <section className="container page-shell">

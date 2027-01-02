@@ -382,7 +382,7 @@ dialog { scroll-padding-block: 80px 18px; }
   .split-intro .illustration, .archive-art { animation: enter .5s ease-out; }
   @supports (animation-timeline: view()) {
     .timeline-list::before { animation: timeline linear both; animation-timeline: view(); animation-range: entry 0% cover 50%; }
-    .service-card .illustration, .project-card .illustration { animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
+    .service-card .illustration { animation: unveil linear both; animation-timeline: view(); animation-range: entry 0% entry 75%; }
   }
 }
 @media (max-height: 735px) {

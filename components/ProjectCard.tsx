@@ -13,7 +13,7 @@ export default function ProjectCard({ project, detailed = false }: { project: Pr
     <article className={`project-card mission-${project.number}`}>
       {image ?
         <a className="project-visual" href={image.sourceHref} target="_blank" rel="noopener noreferrer">
-          <Image src={image.src} alt={image.alt} loading="eager" unoptimized fill />
+          <Image src={image.src} alt={image.alt} preload unoptimized fill />
           <span>View evidence <ArrowUpRight size={14} aria-hidden /></span>
         </a> :
         <div className="project-visual"><Illustration subject={art} /></div>
