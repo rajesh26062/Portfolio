@@ -280,3 +280,19 @@ test("synthetic order checks single and multiple units without submitting data",
   await expect(page.getByRole("status")).toContainText("Ready to inspect");
   expect(writes).toEqual([]);
 });
+
+test("audit checks for the 404 title, Zencommerce role and Reel destinations", async ({ page }) => {
+  const response = await page.goto("/missing-audit-page");
+  expect(response?.status()).toBe(404);
+  await expect(page).toHaveTitle("Page not found | Rajesh Chaudhary");
+  await page.goto("/about");
+  await expect(page.getByText("BA + QA Product Lead + Partnerships Manager", { exact: true })).toBeVisible();
+  await page.goto("/rajesh-talks");
+  for (const [title, id] of [
+    ["Colleagues ≠ Friends", "DUWHtK3iCSK"],
+    ["Mental Peace >>> SALARY", "DXCvEd1iAYJ"],
+    ["Self-Respect >>> Salary", "DV3whLZCCPV"],
+  ]) {
+    await expect(page.getByRole("link", { name: title })).toHaveAttribute("href", `https://www.instagram.com/reel/${id}/`);
+  }
+});

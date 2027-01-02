@@ -42,7 +42,7 @@ export default async function CaseStudy({ params }: Props) {
         <div className="case-content">
           {project.visual && (
             <figure className="case-visual">
-              <Image src={project.visual.src} alt={project.visual.alt} loading="eager" fetchPriority="high" unoptimized
+              <Image src={project.visual.src} alt={project.visual.alt} preload unoptimized
                 width={project.number === "01" ? 2560 : 1280}
                 height={project.number === "01" ? 1290 : 800} />
               <figcaption><a href={project.visual.sourceHref} target="_blank" rel="noopener noreferrer">View original project evidence <ArrowUpRight size={14} aria-hidden="true" /></a></figcaption>
